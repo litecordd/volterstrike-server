@@ -1,0 +1,12 @@
+# docker compose -f deploy/docker-compose.yml up -d --build      (run from the VolterStrike_Server folder)
+services:
+  volterstrike:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: volterstrike
+    restart: always            # 24/7, comes back after a reboot or a crash
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/data           # accounts.txt lives here
